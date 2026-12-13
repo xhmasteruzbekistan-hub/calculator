@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Calculator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #101820;
+  font-family: Arial, sans-serif;
+}
+.calculator {
+  width: 320px;
+  padding: 22px;
+  border-radius: 25px;
+  background: #202c39;
+  box-shadow: 0 10px 30px #0008;
+}
+h2 {
+  color: #22d477;
+  text-align: center;
+}
+#display {
+  width: 100%;
+  height: 75px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #101820;
+  color: white;
+  font-size: 30px;
+  text-align: right;
+  border: none;
+  border-radius: 12px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+button {
+  height: 60px;
+  border: none;
+  border-radius: 12px;
+  background: #354657;
+  color: white;
+  font-size: 23px;
+}
+button:active { opacity: .7; }
+.op { background: #159957; }
+.clear { background: #d94b4b; }
+.equal { background: #0879e8; }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+<h2>MY CALCULATOR</h2>
+<input id="display" readonly>
+
+<div class="buttons">
+<button class="clear" onclick="clearAll()">C</button>
+<button onclick="del()">⌫</button>
+<button class="op" onclick="add('/')">÷</button>
+<button class="op" onclick="add('*')">×</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="op" onclick="add('-')">−</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="op" onclick="add('+')">+</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+</div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function add(v) {
+  if (display.value === "Хато") display.value = "";
+  display.value += v;
+}
+
+function clearAll() {
+  display.value = "";
+}
+
+function del() {
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+  try {
+    if (!/^[0-9+\-*/.() ]+$/.test(display.value))
+      throw Error();
+    let result = Function('"use strict";return (' + display.value + ')')();
+    if (!Number.isFinite(result)) throw Error();
+    display.value = result;
+  } catch {
+    display.value = "Хато";
+  }
+}
+</script>
+
+</body>
+</html>

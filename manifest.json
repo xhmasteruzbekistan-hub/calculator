@@ -1,0 +1,12 @@
+{
+  "name": "My Calculator",
+  "short_name": "Calculator",
+  "description": "Simple calculator for Android and web.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
+}
